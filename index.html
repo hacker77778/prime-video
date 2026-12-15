@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Descubre películas y series en Prime Video.">
+  <title>Prime Video | Bienvenido</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="bg-black text-white font-sans min-h-screen">
+  <header class="site-header flex items-center justify-between px-4 md:px-8 py-4">
+    <div class="flex items-center gap-4 md:gap-8">
+      <a class="brand text-lg md:text-xl font-bold" href="#inicio" aria-label="Prime Video, inicio">prime video</a>
+      <nav id="main-nav" class="main-nav hidden sm:flex gap-6 text-sm" aria-label="Navegación principal">
+        <a href="#inicio">inicio</a>
+        <a href="#peliculas">películas</a>
+        <a href="#series">series</a>
+      </nav>
+    </div>
+
+    <div class="header-actions flex items-center gap-3 md:gap-5 text-sm">
+      <button id="search-toggle" class="icon-button" type="button" aria-label="Mostrar búsqueda" aria-expanded="false">⌕</button>
+      <span class="hidden sm:inline font-bold">ES ⌄</span>
+      <span class="hidden sm:inline" aria-hidden="true">⋮⋮</span>
+      <div class="profile-dot" aria-label="Perfil"></div>
+      <button class="primary-button subscribe-button" type="button" data-modal="trial">suscribirse a prime</button>
+      <button id="menu-toggle" class="menu-toggle sm:hidden" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <div id="search-panel" class="search-panel" hidden>
+    <label for="search-input">Buscar películas o series</label>
+    <input id="search-input" type="search" placeholder="Escribe un título...">
+    <p id="search-feedback" class="search-feedback" aria-live="polite"></p>
+  </div>
+
+  <main id="inicio" class="hero grid grid-cols-1 md:grid-cols-2 gap-10 px-4 md:px-8 py-8 md:py-12 items-center">
+    <section class="welcome-copy flex flex-col gap-6 max-w-lg">
+      <div>
+        <h1 class="text-3xl md:text-4xl">te damos la bienvenida a prime</h1>
+        <h2 class="text-3xl md:text-4xl font-bold mt-1">VIDEO</h2>
+      </div>
+
+      <p class="intro-text text-sm mt-6">
+        Disfruta de títulos Amazon Original exclusivos, además de películas y series populares,
+        por 6,99 US$/mes. Disfruta ahora, cancela en cualquier momento.
+      </p>
+
+      <button class="secondary-button text-sm py-2 px-4 rounded-md w-full sm:w-64 text-left" type="button" data-modal="signin">
+        ¿eres cliente de prime video? identifícate
+      </button>
+
+      <div class="separator flex items-center gap-3 w-full sm:w-64" aria-hidden="true">
+        <hr class="flex-1"><span class="text-sm">o</span><hr class="flex-1">
+      </div>
+
+      <button class="secondary-button trial-button text-sm font-bold py-3 px-4 rounded-md w-full sm:w-64" type="button" data-modal="trial">
+        comienza tu periodo de prueba gratis*
+      </button>
+      <p class="fine-print text-xs">*cancela la prueba gratis en cualquier momento</p>
+    </section>
+
+    <section id="peliculas" class="poster-grid grid grid-cols-3 gap-3 h-[420px] md:h-[480px]" aria-label="Selección de películas y series">
+      <div class="poster-column flex flex-col gap-3">
+        <article class="poster poster-betty flex-[3] rounded-xl flex items-end p-2" tabindex="0"><img class="poster-image" src="https://www.impawards.com/intl/colombia/tv/posters/betty_la_fea_the_story_continues_ver4_xlg.jpg" alt="Póster de Betty la fea" loading="lazy"><span class="poster-title">Betty la fea</span></article>
+        <article class="poster poster-project flex-1 rounded-xl flex items-center justify-center text-center text-xs p-1" tabindex="0"><img class="poster-image" src="https://www.sonypictures.com.mx/sites/mexico/files/2026-02/PHM_1400x2100.jpg" alt="Póster de Proyecto fin del mundo" loading="lazy"><span class="poster-title">Proyecto fin del mundo</span></article>
+      </div>
+      <div id="series" class="poster-column flex flex-col gap-3">
+        <article class="poster poster-chavo flex-1 rounded-xl flex items-center justify-center font-bold text-sm" tabindex="0"><img class="poster-image" src="https://images.justwatch.com/poster/126311231/s718/temporada-9.jpg" alt="Póster de EL CHAVO" loading="lazy"><span class="poster-title">EL CHAVO</span></article>
+        <article class="poster poster-elle flex-1 rounded-xl flex items-center justify-center font-bold text-sm" tabindex="0"><img class="poster-image" src="https://resizing.flixster.com/poFwdlcOFpXKU401NgZPmehyqjU%3D/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzJjMjRhZjFjLWY0NWUtNDVmZi1hYTM4LTYxM2M0NTI0ZDkxYS53ZWJw" alt="Póster de ELLE" loading="lazy"><span class="poster-title">ELLE</span></article>
+        <article class="poster poster-gray flex-1 rounded-xl flex items-center justify-center text-center text-xs font-bold p-1" tabindex="0"><img class="poster-image" src="https://images.justwatch.com/poster/347342076/s718/in-the-grey.jpg" alt="Póster de En la zona gris" loading="lazy"><span class="poster-title">En la zona gris</span></article>
+        <article class="poster poster-guardian flex-1 rounded-xl flex items-center justify-center text-xs font-bold" tabindex="0"><img class="poster-image" src="https://cdn.apis.cineplanet.com.pe/CDN/media/entity/get/FilmPosterGraphic/HO00002809?allowPlaceHolder=true&referenceScheme=HeadOffice" alt="Póster de El guardián" loading="lazy"><span class="poster-title">El guardián</span></article>
+      </div>
+      <div class="poster-column flex flex-col gap-3">
+        <article class="poster poster-quererte flex-1 rounded-xl flex items-center justify-center text-center text-xs font-bold p-1" tabindex="0"><img class="poster-image" src="https://image.tmdb.org/t/p/original/nIRGpLrNZnrwVzujj8DSayZpeOk.jpg" alt="Póster de Pa' quererte" loading="lazy"><span class="poster-title">Pa' quererte</span></article>
+        <article class="poster poster-race flex-[2.2] rounded-xl flex items-start justify-center text-center text-xs font-bold p-2" tabindex="0"><img class="poster-image" src="https://mx.web.img3.acsta.net/c_310_420/img/ed/99/ed99caf1b0e78470a4c26f09b02c367d.jpg" alt="Póster de Carrera contra el tiempo" loading="lazy"><span class="poster-title">Carrera contra el tiempo</span></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer px-4 md:px-8 py-6 text-center text-xs">
+    <span>Prime Video · Entretenimiento para todos</span>
+  </footer>
+
+  <div id="info-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Cerrar ventana">×</button>
+      <h2 id="modal-title"></h2>
+      <p id="modal-message"></p>
+      <button id="modal-ok" class="primary-button" type="button">Entendido</button>
+    </div>
+  </div>
+</body>
+</html>
